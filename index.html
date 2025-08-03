@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Phrase and Idioms</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+      margin: 0;
+      padding: 20px;
+      font-size: 20px;
+    }
+
+    .quiz-box {
+      max-width: 800px;
+      background: #fff;
+      margin: auto;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    h2 {
+      color: #00796b;
+      text-align: center;
+      font-size: 32px;
+    }
+
+    .question {
+      font-size: 26px;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .options button {
+      display: block;
+      margin: 6px 0;
+      padding: 18px;
+      background-color: #4caf50;
+      color: black;
+      border: none;
+      border-radius: 10px;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 22px;
+    }
+
+    .options button:hover {
+      background-color: #388e3c;
+    }
+
+    #nextBtn, #submitBtn {
+      margin-top: 15px;
+      padding: 12px 24px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+      font-size: 20px;
+    }
+
+    #timer {
+      font-weight: bold;
+      color: #d32f2f;
+      text-align: right;
+      font-size: 22px;
+    }
+
+    #result {
+      font-size: 22px;
+      margin-top: 30px;
+    }
+
+    .single-question {
+      margin-bottom: 30px;
+      padding-bottom: 40px;
+    }
+
+    .correct {
+      background-color: #4caf50 !important;
+    }
+
+    .wrong {
+      background-color: #f44336 !important;
+    }
+
+    .answered-mark {
+      color: #00796b;
+      font-size: 18px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-box">
+    <h2>Phrase and Idioms</h2>
+    <div id="timer">Time: 20:00</div>
+    <div id="questionText"></div>
+    <div id="optionsBox"></div>
+    <button id="nextBtn">Next page</button>
+    <button id="submitBtn">Submit</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const quiz =[
+  { "q": "A ----- of fish", "o": ["shoal", "flock", "swarm", "bunch"], "a": "shoal" },
+  { "q": "A ----- of locusts", "o": ["flight", "flock", "hive", "troop"], "a": "flight" },
+  { "q": "A ----- of birds/sheep", "o": ["flock", "swarm", "pack", "herd"], "a": "flock" },
+  { "q": "A ----- of flies/bees", "o": ["swarm", "bunch", "flock", "team"], "a": "swarm" },
+  { "q": "A ----- of bees", "o": ["hive", "swarm", "bunch", "pack"], "a": "hive" },
+  { "q": "A ----- of fish", "o": ["shoal", "school", "flock", "swarm"], "a": "shoal" },
+  { "q": "A ----- of pilgrims", "o": ["band", "herd", "pack", "troop"], "a": "band" },
+  { "q": "A ----- of locusts", "o": ["swarm", "flight", "flock", "gathering"], "a": "swarm" },
+  { "q": "A ----- of flowers", "o": ["bouquet", "bunch", "cluster", "shoal"], "a": "bouquet" },
+  { "q": "A ----- of musicians", "o": ["band", "crew", "team", "gang"], "a": "band" },
+  { "q": "A ----- of keys/flowers", "o": ["bunch", "bouquet", "heap", "batch"], "a": "bunch" },
+  { "q": "A ----- of relics", "o": ["collection", "bunch", "pile", "pack"], "a": "collection" },
+  { "q": "A ----- of passengers", "o": ["crowd", "team", "troop", "panel"], "a": "crowd" },
+  { "q": "A ----- of files", "o": ["heap", "pile", "stack", "shoal"], "a": "heap" },
+  { "q": "A ----- of bananas", "o": ["bunch", "pack", "string", "shoal"], "a": "bunch" },
+  { "q": "A ----- of books", "o": ["pile", "pack", "bundle", "shoal"], "a": "pile" },
+  { "q": "A ----- of clothes", "o": ["suit", "pile", "batch", "group"], "a": "suit" },
+  { "q": "A ----- of horses", "o": ["troop", "herd", "flock", "shoal"], "a": "troop" },
+  { "q": "A ----- of grapes", "o": ["bunch", "cluster", "heap", "pack"], "a": "bunch" },
+  { "q": "A ----- of monkeys", "o": ["troop", "herd", "group", "team"], "a": "troop" },
+  { "q": "A ----- of puppies", "o": ["litter", "herd", "flock", "batch"], "a": "litter" },
+  { "q": "A ----- of camels", "o": ["train", "herd", "string", "troop"], "a": "string" },
+  { "q": "A ----- of trees", "o": ["clump", "grove", "forest", "heap"], "a": "clump" },
+  { "q": "A ----- of constables", "o": ["posse", "batch", "gang", "panel"], "a": "posse" },
+  { "q": "A ----- of people", "o": ["multitude", "crowd", "panel", "host"], "a": "multitude" },
+  { "q": "A ----- of experts", "o": ["panel", "team", "squad", "board"], "a": "panel" },
+  { "q": "A ----- of lions", "o": ["pride", "pack", "flock", "gang"], "a": "pride" },
+  { "q": "A ----- of banknotes", "o": ["wad", "stack", "batch", "roll"], "a": "wad" },
+  { "q": "A ----- of students", "o": ["batch", "group", "pack", "crowd"], "a": "batch" },
+  { "q": "A ----- of ladies/beauties", "o": ["bevy", "crowd", "group", "team"], "a": "bevy" },
+  { "q": "A ----- of soldiers", "o": ["regiment", "troop", "platoon", "group"], "a": "regiment" },
+  { "q": "A ----- of players", "o": ["team", "bunch", "squad", "gang"], "a": "team" },
+  { "q": "A ----- of cows/cattle", "o": ["herd", "drove", "pack", "troop"], "a": "herd" },
+  { "q": "A ----- of swine/deer", "o": ["herd", "group", "string", "gang"], "a": "herd" },
+  { "q": "A ----- of asses", "o": ["pack", "troop", "bunch", "group"], "a": "pack" },
+  { "q": "A ----- of robbers", "o": ["gang", "band", "troop", "squad"], "a": "gang" },
+  { "q": "A ----- of shoes", "o": ["pair", "set", "bunch", "stack"], "a": "pair" },
+  { "q": "A ----- of cattle", "o": ["herd", "drove", "troop", "batch"], "a": "drove" },
+  { "q": "A ----- of hounds", "o": ["pack", "gang", "herd", "litter"], "a": "pack" },
+  { "q": "A ----- of directors", "o": ["board", "panel", "batch", "team"], "a": "board" },
+  { "q": "A ----- of words", "o": ["cluster", "group", "flock", "string"], "a": "cluster" },
+  { "q": "A ----- of wolves", "o": ["pack", "troop", "gang", "flock"], "a": "pack" },
+  { "q": "A ----- of trees", "o": ["grove", "clump", "forest", "bunch"], "a": "grove" },
+  { "q": "A ----- of arrows", "o": ["shower", "quiver", "volley", "string"], "a": "shower" },
+  { "q": "A ----- of trees/bamboos", "o": ["clump", "grove", "forest", "bunch"], "a": "clump" },
+  { "q": "A ----- of people", "o": ["gathering", "herd", "troop", "swarm"], "a": "gathering" },
+  { "q": "A ----- of soldiers", "o": ["squadron", "regiment", "troop", "team"], "a": "squadron" },
+  { "q": "A ----- of people", "o": ["throng", "team", "squad", "bunch"], "a": "throng" },
+  { "q": "A ----- of chickens", "o": ["brood", "flock", "group", "team"], "a": "brood" },
+  { "q": "A ----- of talents", "o": ["galaxy", "bunch", "group", "team"], "a": "galaxy" },
+  { "q": "A ----- of soldiers", "o": ["troop", "team", "group", "batch"], "a": "troop" },
+  { "q": "A ----- of stars", "o": ["galaxy", "cluster", "bunch", "group"], "a": "galaxy" },
+  { "q": "A ----- of sparrows", "o": ["host", "flock", "troop", "team"], "a": "host" },
+  { "q": "A ----- of arrows", "o": ["quiver", "shower", "volley", "bundle"], "a": "quiver" },
+  { "q": "A ----- of homeguards", "o": ["squad", "team", "group", "batch"], "a": "squad" },
+  { "q": "A ----- of arrows", "o": ["volley", "shower", "quiver", "string"], "a": "volley" }
+]
+
+    let page = 0;
+    const questionsPerPage = 25;
+    const userAnswers = [];
+    const correctAnswers = [];
+
+    const qText = document.getElementById('questionText');
+    const oBox = document.getElementById('optionsBox');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const result = document.getElementById('result');
+    const timerDiv = document.getElementById('timer');
+
+    let totalTime = 1200;
+    const totalTimer = setInterval(() => {
+      totalTime--;
+      const minutes = Math.floor(totalTime / 60);
+      const seconds = totalTime % 60;
+      timerDiv.innerText = `Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+      if (totalTime <= 0) {
+        clearInterval(totalTimer);
+        showFinalResult();
+      }
+    }, 1000);
+
+    let currentSelections = [];
+
+    function showPage() {
+      qText.innerHTML = "";
+      oBox.innerHTML = "";
+      currentSelections = [];
+
+      const start = page * questionsPerPage;
+      const end = Math.min(start + questionsPerPage, quiz.length);
+
+      for (let i = start; i < end; i++) {
+        const q = quiz[i];
+        const shuffled = [...q.o].sort(() => Math.random() - 0.5);
+
+        const qDiv = document.createElement('div');
+        qDiv.classList.add('single-question');
+        qDiv.innerHTML = `<div class="question">${i + 1}. ${q.q}</div>`;
+
+        const optDiv = document.createElement('div');
+        optDiv.classList.add('options');
+
+        shuffled.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.innerText = opt;
+          btn.onclick = () => {
+            currentSelections[i - start] = opt;
+            Array.from(optDiv.children).forEach(b => {
+              b.disabled = true;
+              if (b.innerText === q.a) b.classList.add("correct");
+              else if (b.innerText === opt) b.classList.add("wrong");
+            });
+
+            const answered = document.createElement("div");
+            answered.className = "answered-mark";
+            answered.innerText = "✔ উত্তর দেওয়া হয়েছে";
+            qDiv.appendChild(answered);
+          };
+          optDiv.appendChild(btn);
+        });
+
+        qDiv.appendChild(optDiv);
+        qText.appendChild(qDiv);
+      }
+
+      if ((page + 1) * questionsPerPage >= quiz.length) {
+        nextBtn.style.display = "none";
+        submitBtn.style.display = "inline";
+      } else {
+        nextBtn.style.display = "inline";
+        submitBtn.style.display = "none";
+      }
+    }
+
+    function handleNext() {
+      const start = page * questionsPerPage;
+      for (let i = 0; i < currentSelections.length; i++) {
+        userAnswers[start + i] = currentSelections[i] || null;
+        correctAnswers[start + i] = quiz[start + i].a;
+      }
+      page++;
+      showPage();
+    }
+
+    function showFinalResult() {
+      qText.innerHTML = '';
+      oBox.innerHTML = '';
+      nextBtn.style.display = "none";
+      submitBtn.style.display = "none";
+      timerDiv.style.display = "none";
+
+      let score = 0;
+      let summary = "<h3>Result</h3><ul>";
+      quiz.forEach((q, i) => {
+        const userAns = userAnswers[i];
+        const correct = q.a;
+        const isCorrect = userAns === correct;
+        if (isCorrect) score++;
+        summary += `<li>${i + 1}. ${q.q}<br>
+          আপনার উত্তর: <span style="color:${isCorrect ? 'green' : 'red'}">${userAns || 'উত্তর দেননি'}</span><br>
+          সঠিক উত্তর: <strong>${correct}</strong>
+          </li><br>`;
+      });
+      summary += "</ul>";
+
+      let level = score >= 60 ? "Advanced"
+                : score >= 52 ? "Intermediate"
+                : "Basic";
+
+      result.innerHTML = `Your score: <strong>${score}/${quiz.length}</strong><br>লেভেল: <strong>${level}</strong><br><br>${summary}`;
+    }
+
+    nextBtn.onclick = handleNext;
+
+    submitBtn.onclick = () => {
+      const start = page * questionsPerPage;
+      for (let i = 0; i < currentSelections.length; i++) {
+        userAnswers[start + i] = currentSelections[i] || null;
+        correctAnswers[start + i] = quiz[start + i].a;
+      }
+      clearInterval(totalTimer);
+      showFinalResult();
+    };
+
+    showPage();
+  </script>
+</body>
+</html>
